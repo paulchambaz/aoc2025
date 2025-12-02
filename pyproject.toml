@@ -1,13 +1,11 @@
 [project]
-name = "top-study"
+name = "aoc2025"
 version = "0.1.0"
 readme = "README.md"
 requires-python = ">=3.13,<3.14"
 license = { text = "GPL-3.0-or-later" }
 authors = [
   { name = "Paul Chambaz", email = "paul.chambaz@tutanota.com" },
-  { name = "Erisa Kohansal", email = "erisakohansal@gmail.com" },
-  { name = "Sama Satariyan", email = "Sm.satariyan@gmail.com" },
 ]
 
 dependencies = [
