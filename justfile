@@ -1,0 +1,15 @@
+run:
+  @just _run "$(ls src/day*.py | grep -o '[0-9]\+' | sort -n | tail -n 1)"
+
+_run DAY:
+  @python src/runner.py {{ DAY }}
+
+test:
+  @just _test "$(ls src/day*.py | grep -o '[0-9]\+' | sort -n | tail -n 1)"
+
+_test DAY:
+  @pytest src/day{{ DAY }}.py
+
+fmt:
+  @ruff format src
+  @ruff check --fix src
