@@ -29,6 +29,7 @@
             mujoco
             swig
             imagemagick
+            odin
 
             cudaPackages.cudatoolkit
             cudaPackages.cudnn

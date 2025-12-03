@@ -141,5 +141,6 @@ $RECYCLE.BIN/
 
 # other
 outputs/
+targets/
 tmp/
 src/afu_rljax

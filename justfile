@@ -13,6 +13,14 @@ _test DAY:
 run-all:
   @ls src/day*.py | grep -o '[0-9]\+' | sort -n | xargs -I {} just _run {}
 
+runo:
+  @just _runo "$(ls src/day*.py | grep -o '[0-9]\+' | sort -n | tail -n 1)"
+
+_runo DAY:
+  @mkdir -p targets
+  @odin build srco/day{{ DAY }}.odin -file -o:speed -out:targets/day{{ DAY }}
+  @./targets/day{{ DAY }} < inputs/day{{ DAY }}.txt
+
 fmt:
   @ruff format src
   @ruff check --fix src
