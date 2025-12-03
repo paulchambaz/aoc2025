@@ -6,7 +6,7 @@ import "core:strconv"
 import "core:strings"
 import "core:time"
 
-part1 :: proc(lines: []string) -> int {
+part1 :: proc(lines: []string) -> i64 {
 	total, lock := 0, 50
 
 	for line in lines {
@@ -17,10 +17,10 @@ part1 :: proc(lines: []string) -> int {
 		lock = (lock + direction * number) % 100
 		if lock < 0 do lock += 100
 	}
-	return total
+	return i64(total)
 }
 
-part2 :: proc(lines: []string) -> int {
+part2 :: proc(lines: []string) -> i64 {
 	total, lock := 0, 50
 
 	for line in lines {
@@ -37,7 +37,7 @@ part2 :: proc(lines: []string) -> int {
 		lock = (lock + direction * number) % 100
 		if lock < 0 do lock += 100
 	}
-	return total
+	return i64(total)
 }
 
 main :: proc() {
@@ -67,4 +67,36 @@ main :: proc() {
 
 	fmt.printf("Part1: %.3f μs\n", time.duration_microseconds(total_time1) / RUNS)
 	fmt.printf("Part2: %.3f μs\n", time.duration_microseconds(total_time2) / RUNS)
+}
+
+import "core:testing"
+
+@(test)
+test_part1 :: proc(t: ^testing.T) {
+	data, ok := os.read_entire_file("inputs/day1.txt")
+	if !ok do panic("Could not read input file")
+	defer delete(data)
+
+	content := string(data)
+	lines := strings.split_lines(strings.trim_space(content))
+	defer delete(lines)
+
+	expected: i64 = 969
+	result := part1(lines)
+	testing.expect(t, result == expected, fmt.tprintf("Expected %d, got %d", expected, result))
+}
+
+@(test)
+test_part2 :: proc(t: ^testing.T) {
+	data, ok := os.read_entire_file("inputs/day1.txt")
+	if !ok do panic("Could not read input file")
+	defer delete(data)
+
+	content := string(data)
+	lines := strings.split_lines(strings.trim_space(content))
+	defer delete(lines)
+
+	expected: i64 = 5887
+	result := part2(lines)
+	testing.expect(t, result == expected, fmt.tprintf("Expected %d, got %d", expected, result))
 }
