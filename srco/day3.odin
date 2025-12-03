@@ -10,7 +10,6 @@ part1 :: proc(lines: []string) -> i64 {
 	total := 0
 
 	for line in lines {
-		line := strings.trim_space(line)
 		digits: [2]u8
 		start := 0
 
@@ -41,7 +40,6 @@ part2 :: proc(lines: []string) -> i64 {
 	total: i64 = 0
 
 	for line in lines {
-		line := strings.trim_space(line)
 		digits: [12]u8
 		start := 0
 
