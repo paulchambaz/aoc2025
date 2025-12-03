@@ -1,6 +1,6 @@
 def part1(lines: list[str]) -> int:
-    total = 0
-    lock = 50
+    total, lock = 0, 50
+
     for line in lines:
         direction = 1 if line[0] == "R" else -1
         number = int(line[1:])
@@ -8,12 +8,13 @@ def part1(lines: list[str]) -> int:
         total += lock == 0
 
         lock = (lock + direction * number) % 100
+
     return total
 
 
 def part2(lines: list[str]) -> int:
-    total = 0
-    lock = 50
+    total, lock = 0, 50
+
     for line in lines:
         direction = 1 if line[0] == "R" else -1
         number = int(line[1:])
@@ -24,6 +25,7 @@ def part2(lines: list[str]) -> int:
             total += (number + lock - 100) // 100 + 1
 
         lock = (lock + direction * number) % 100
+
     return total
 
 
