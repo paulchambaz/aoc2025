@@ -10,6 +10,9 @@ test:
 _test DAY:
   @pytest src/day{{ DAY }}.py
 
+run-all:
+  @ls src/day*.py | grep -o '[0-9]\+' | sort -n | xargs -I {} just _run {}
+
 fmt:
   @ruff format src
   @ruff check --fix src
