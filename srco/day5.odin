@@ -119,7 +119,7 @@ main :: proc() {
 	fmt.println(part1(lines))
 	fmt.println(part2(lines))
 
-	RUNS :: 1000
+	RUNS :: 10000
 	total_time1, total_time2: time.Duration
 
 	for i in 0 ..< RUNS {
