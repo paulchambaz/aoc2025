@@ -5,8 +5,8 @@ from scipy.ndimage import convolve
 def count_neighbors(array: np.ndarray, w: int, h: int) -> np.ndarray:
     array2d = array.reshape((w, h))
     kernel = np.array([[1, 1, 1], [1, 0, 1], [1, 1, 1]])
-    neighbors = convolve(array2d, kernel, mode="constant")
-    return neighbors.flatten() * array
+    neighbors = convolve(array2d, kernel, mode="constant").flatten()
+    return neighbors * array
 
 
 def part1(lines: list[str]) -> int:
