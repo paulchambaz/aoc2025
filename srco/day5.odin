@@ -140,7 +140,7 @@ import "core:testing"
 
 @(test)
 test_part1 :: proc(t: ^testing.T) {
-	data, ok := os.read_entire_file("inputs/day4.txt")
+	data, ok := os.read_entire_file("inputs/day5.txt")
 	if !ok do panic("Could not read input file")
 	defer delete(data)
 
@@ -155,7 +155,7 @@ test_part1 :: proc(t: ^testing.T) {
 
 @(test)
 test_part2 :: proc(t: ^testing.T) {
-	data, ok := os.read_entire_file("inputs/day4.txt")
+	data, ok := os.read_entire_file("inputs/day5.txt")
 	if !ok do panic("Could not read input file")
 	defer delete(data)
 
