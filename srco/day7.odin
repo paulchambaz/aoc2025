@@ -1,12 +1,13 @@
 package main
 
 import "core:fmt"
+import "core:math"
 import "core:os"
 import "core:strings"
 import "core:time"
 
 part1 :: proc(lines: []string) -> i64 {
-  beams := make([]bool, len(lines[0]))
+	beams := make([]bool, len(lines[0]))
 	defer delete(beams)
 	beams[strings.index_byte(lines[0], 'S')] = true
 
@@ -25,7 +26,7 @@ part1 :: proc(lines: []string) -> i64 {
 }
 
 part2 :: proc(lines: []string) -> i64 {
-  beams := make([]int, len(lines[0]))
+	beams := make([]int, len(lines[0]))
 	defer delete(beams)
 	beams[strings.index_byte(lines[0], 'S')] = 1
 
@@ -39,12 +40,7 @@ part2 :: proc(lines: []string) -> i64 {
 		}
 	}
 
-	total := 0
-	for count in beams {
-		total += count
-	}
-
-	return i64(total)
+	return i64(math.sum(beams))
 }
 
 
