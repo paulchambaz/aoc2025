@@ -36,7 +36,7 @@ packages = ["src/days"]
 
 [tool.ruff]
 line-length = 80
-target-version = "py314"
+target-version = "py313"
 src = ["src", "tests"]
 
 [tool.ruff.lint]
