@@ -1,45 +1,30 @@
 def part1(lines: list[str]) -> int:
-    beams = {lines[0].find("S")}
-    splitters = [
-        [i for i, c in enumerate(line) if c == "^"]
-        for line in lines[1:]
-        if "^" in line
-    ]
-
+    beams = [False for i in range(len(lines[0]))]
+    beams[lines[0].find("S")] = True
     total = 0
-    for splits in splitters:
-        next_beams = set()
-        for beam in beams:
-            if beam in splits:
+    for line in lines:
+        for i, c in enumerate(line):
+            if c == "^" and beams[i]:
                 total += 1
-                next_beams.add(beam - 1)
-                next_beams.add(beam + 1)
-            else:
-                next_beams.add(beam)
-        beams = next_beams
+                beams[i-1] = True
+                beams[i+1] = True
+                beams[i] = False
 
     return total
 
 
 def part2(lines: list[str]) -> int:
-    beams = {lines[0].find("S"): 1}
-    splitters = [
-        [i for i, char in enumerate(line) if char == "^"]
-        for line in lines[1:]
-        if "^" in line
-    ]
+    beams = [0 for i in range(len(lines[0]))]
+    beams[lines[0].find("S")] = 1
 
-    for splits in splitters:
-        next_beams = {}
-        for beam, count in beams.items():
-            if beam in splits:
-                next_beams[beam - 1] = next_beams.get(beam - 1, 0) + count
-                next_beams[beam + 1] = next_beams.get(beam + 1, 0) + count
-            else:
-                next_beams[beam] = next_beams.get(beam, 0) + count
-        beams = next_beams
+    for line in lines:
+        for i, c in enumerate(line):
+            if c == "^" and beams[i]:
+                beams[i-1] += beams[i]
+                beams[i+1] += beams[i]
+                beams[i] = 0
 
-    return sum(beams.values())
+    return sum(beams)
 
 
 def test_part1() -> None:

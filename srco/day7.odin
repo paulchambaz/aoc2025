@@ -6,120 +6,41 @@ import "core:strings"
 import "core:time"
 
 part1 :: proc(lines: []string) -> i64 {
-	beams := make(map[int]bool)
+  beams := make([]bool, len(lines[0]))
 	defer delete(beams)
 	beams[strings.index_byte(lines[0], 'S')] = true
 
-	splitters := make([dynamic][]int)
-	defer {
-		for slice in splitters {
-			delete(slice)
-		}
-		delete(splitters)
-	}
-
-	for i in 1 ..< len(lines) {
-		line := lines[i]
-		if strings.contains(line, "^") {
-			positions := make([dynamic]int)
-			for c, j in line {
-				if c == '^' {
-					append(&positions, j)
-				}
-			}
-
-			positions_slice := make([]int, len(positions))
-			copy(positions_slice, positions[:])
-			append(&splitters, positions_slice)
-			delete(positions)
-		}
-	}
-
 	total: i64 = 0
-	for splits in splitters {
-		next_beams := make(map[int]bool)
-
-		for beam in beams {
-			found := false
-			for split in splits {
-				if beam == split {
-					found = true
-					break
-				}
-			}
-
-			if found {
+	for line in lines {
+		for c, i in line {
+			if c == '^' && beams[i] {
 				total += 1
-				next_beams[beam - 1] = true
-				next_beams[beam + 1] = true
-			} else {
-				next_beams[beam] = true
+				beams[i - 1] = true
+				beams[i + 1] = true
+				beams[i] = false
 			}
 		}
-
-		delete(beams)
-		beams = next_beams
 	}
-
 	return total
 }
 
 part2 :: proc(lines: []string) -> i64 {
-	beams := make(map[int]int)
+  beams := make([]int, len(lines[0]))
 	defer delete(beams)
 	beams[strings.index_byte(lines[0], 'S')] = 1
 
-	splitters := make([dynamic][]int)
-	defer {
-		for slice in splitters {
-			delete(slice)
-		}
-		delete(splitters)
-	}
-
-	for i in 1 ..< len(lines) {
-		line := lines[i]
-		if strings.contains(line, "^") {
-			positions := make([dynamic]int)
-			for c, j in line {
-				if c == '^' {
-					append(&positions, j)
-				}
-			}
-
-			positions_slice := make([]int, len(positions))
-			copy(positions_slice, positions[:])
-			append(&splitters, positions_slice)
-			delete(positions)
-		}
-	}
-
-	for splits in splitters {
-		next_beams := make(map[int]int)
-
-		for beam, count in beams {
-			found := false
-			for split in splits {
-				if beam == split {
-					found = true
-					break
-				}
-			}
-
-			if found {
-				next_beams[beam - 1] = next_beams[beam - 1] + count
-				next_beams[beam + 1] = next_beams[beam + 1] + count
-			} else {
-				next_beams[beam] = next_beams[beam] + count
+	for line in lines {
+		for c, i in line {
+			if c == '^' && beams[i] > 0 {
+				beams[i - 1] += beams[i]
+				beams[i + 1] += beams[i]
+				beams[i] = 0
 			}
 		}
-
-		delete(beams)
-		beams = next_beams
 	}
 
 	total := 0
-	for _, count in beams {
+	for count in beams {
 		total += count
 	}
 
