@@ -9,6 +9,7 @@ import "core:time"
 part1 :: proc(lines: []string) -> i64 {
 	ops_line := lines[len(lines) - 1]
 	ops_tokens := strings.fields(ops_line)
+	defer delete(ops_tokens)
 
 	ops := make([]rune, len(ops_tokens))
 	defer delete(ops)
@@ -29,6 +30,7 @@ part1 :: proc(lines: []string) -> i64 {
 
 	for line in lines[:len(lines) - 1] {
 		numbers_str := strings.fields(line)
+		defer delete(numbers_str)
 
 		for num_str, i in numbers_str {
 			num, ok := strconv.parse_int(num_str)
@@ -53,6 +55,8 @@ part1 :: proc(lines: []string) -> i64 {
 part2 :: proc(lines: []string) -> i64 {
 	ops_line := lines[len(lines) - 1]
 	ops_tokens := strings.fields(ops_line)
+	defer delete(ops_tokens)
+
 	ops := make([]rune, len(ops_tokens))
 	defer delete(ops)
 
@@ -61,7 +65,6 @@ part2 :: proc(lines: []string) -> i64 {
 	}
 
 	data_lines := lines[:len(lines) - 1]
-
 	max_width := 0
 	for line in data_lines {
 		if len(line) > max_width {
@@ -70,7 +73,12 @@ part2 :: proc(lines: []string) -> i64 {
 	}
 
 	transposed := make([]string, max_width)
-	defer delete(transposed)
+	defer {
+		for str in transposed {
+			delete(str)
+		}
+		delete(transposed)
+	}
 
 	for col in 0 ..< max_width {
 		column_builder := strings.builder_make()
@@ -87,7 +95,12 @@ part2 :: proc(lines: []string) -> i64 {
 	}
 
 	groups := make([dynamic][dynamic]i64)
-	defer delete(groups)
+	defer {
+		for group in groups {
+			delete(group)
+		}
+		delete(groups)
+	}
 
 	current_group: [dynamic]i64 = make([dynamic]i64)
 	for column in transposed {

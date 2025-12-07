@@ -36,6 +36,13 @@ count_neighbors :: proc(lines: []string) -> [][]int {
 
 part1 :: proc(lines: []string) -> i64 {
 	neighbors := count_neighbors(lines)
+	defer {
+		for row in neighbors {
+			delete(row)
+		}
+		delete(neighbors)
+	}
+
 	rows := len(lines)
 	cols := len(lines[0])
 	total := 0
@@ -51,6 +58,13 @@ part1 :: proc(lines: []string) -> i64 {
 
 part2 :: proc(lines: []string) -> i64 {
 	neighbors := count_neighbors(lines)
+	defer {
+		for row in neighbors {
+			delete(row)
+		}
+		delete(neighbors)
+	}
+
 	rows := len(lines)
 	cols := len(lines[0])
 
@@ -58,6 +72,7 @@ part2 :: proc(lines: []string) -> i64 {
 	ocols := []int{-1, 0, 1, -1, 1, -1, 0, 1}
 
 	accessibles := make([dynamic][2]int)
+	defer delete(accessibles)
 
 	for i in 0 ..< rows {
 		for j in 0 ..< cols {

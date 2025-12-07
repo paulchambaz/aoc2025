@@ -9,9 +9,12 @@ import "core:time"
 
 part1 :: proc(lines: []string) -> i64 {
 	ranges := make([dynamic][2]int)
-	ingredients := make([dynamic]int)
-	parsing_ingredients := false
+	defer delete(ranges)
 
+	ingredients := make([dynamic]int)
+	defer delete(ingredients)
+
+	parsing_ingredients := false
 	for line in lines {
 		if line == "" {
 			parsing_ingredients = true
@@ -34,6 +37,7 @@ part1 :: proc(lines: []string) -> i64 {
 		return a[0] < b[0]
 	})
 	mranges := make([dynamic][2]int)
+	defer delete(mranges)
 	for range in ranges {
 		if len(mranges) > 0 && mranges[len(mranges) - 1][1] >= range[0] {
 			mranges[len(mranges) - 1][1] = max(mranges[len(mranges) - 1][1], range[1])
@@ -65,6 +69,7 @@ part1 :: proc(lines: []string) -> i64 {
 
 part2 :: proc(lines: []string) -> i64 {
 	ranges := make([dynamic][2]int)
+	defer delete(ranges)
 
 	for line in lines {
 		if line == "" {
@@ -72,6 +77,7 @@ part2 :: proc(lines: []string) -> i64 {
 		}
 
 		parts := strings.split(line, "-")
+		defer delete(parts)
 		start, _ := strconv.parse_int(parts[0])
 		end, _ := strconv.parse_int(parts[1])
 		append(&ranges, [2]int{start, end})

@@ -4,9 +4,7 @@ version = "0.1.0"
 readme = "README.md"
 requires-python = ">=3.13,<3.14"
 license = { text = "GPL-3.0-or-later" }
-authors = [
-  { name = "Paul Chambaz", email = "paul.chambaz@tutanota.com" },
-]
+authors = [{ name = "Paul Chambaz", email = "paul.chambaz@tutanota.com" }]
 
 dependencies = [
   "matplotlib>=3.10.7",
@@ -23,9 +21,7 @@ dev = [
   "pytest-cov>=6.1.1",
   "pytest-xdist>=3.7.0",
 ]
-gpu = [
-  "jax-cuda12-plugin>=0.8.0",
-]
+gpu = []
 
 [build-system]
 requires = ["hatchling"]
@@ -98,13 +94,7 @@ root = "src"
 python_files = ["*.py"]
 python_functions = ["test_*"]
 python_classes = ["Test*"]
-addopts = [
-  "--strict-markers",
-  "--strict-config",
-  "-ra",
-  "--no-header",
-  "-q",
-]
+addopts = ["--strict-markers", "--strict-config", "-ra", "--no-header", "-q"]
 testpaths = ["src"]
 pythonpath = ["src"]
 
