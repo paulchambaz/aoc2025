@@ -6,8 +6,8 @@ def part1(lines: list[str]) -> int:
         for i, c in enumerate(line):
             if c == "^" and beams[i]:
                 total += 1
-                beams[i-1] = True
-                beams[i+1] = True
+                beams[i - 1] = True
+                beams[i + 1] = True
                 beams[i] = False
 
     return total
@@ -20,8 +20,8 @@ def part2(lines: list[str]) -> int:
     for line in lines:
         for i, c in enumerate(line):
             if c == "^" and beams[i]:
-                beams[i-1] += beams[i]
-                beams[i+1] += beams[i]
+                beams[i - 1] += beams[i]
+                beams[i + 1] += beams[i]
                 beams[i] = 0
 
     return sum(beams)
