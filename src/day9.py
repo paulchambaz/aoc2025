@@ -21,15 +21,11 @@ def part2(lines: list[str]) -> int:
     n = len(points)
 
     rows, cols = np.triu_indices(n, k=n / 16)
-    widths = np.abs(points[rows, 0] - points[cols, 0]) + 1
-    heights = np.abs(points[rows, 1] - points[cols, 1]) + 1
-    areas = widths * heights
 
     all_x = np.unique(points[:, 0])
     all_y = np.unique(points[:, 1])
     cx = {x: i for i, x in enumerate(all_x)}
     cy = {y: i for i, y in enumerate(all_y)}
-
     cpoints = np.array([(cx[x], cy[y]) for x, y in points])
 
     grid = np.zeros((len(all_y), len(all_x)), dtype=int)
@@ -59,7 +55,15 @@ def part2(lines: list[str]) -> int:
         + integral[min_y, min_x]
     )
 
-    return np.max(areas[valid_tiles == total_tiles])
+    valid = valid_tiles == total_tiles
+    valid_rows = rows[valid]
+    valid_cols = cols[valid]
+
+    widths = np.abs(points[valid_rows, 0] - points[valid_cols, 0]) + 1
+    heights = np.abs(points[valid_rows, 1] - points[valid_cols, 1]) + 1
+    areas = widths * heights
+
+    return np.max(areas)
 
 
 def test_part1() -> None:
