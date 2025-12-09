@@ -43,7 +43,7 @@ def part2(lines: list[str]) -> int:
             x_start, x_end = min(x1, x2), max(x1, x2)
             grid[y1, x_start : x_end + 1] = 1
 
-    filled_grid = ndimage.binary_fill_holes(grid)
+    grid = ndimage.binary_fill_holes(grid)
 
     min_x = np.minimum(cpoints[rows, 0], cpoints[cols, 0])
     max_x = np.maximum(cpoints[rows, 0], cpoints[cols, 0])
@@ -51,7 +51,7 @@ def part2(lines: list[str]) -> int:
     max_y = np.maximum(cpoints[rows, 1], cpoints[cols, 1])
     total_tiles = (max_x - min_x + 1) * (max_y - min_y + 1)
 
-    integral = np.cumsum(np.cumsum(np.pad(filled_grid, 1), axis=1), axis=0)
+    integral = np.cumsum(np.cumsum(np.pad(grid, 1), axis=1), axis=0)
     valid_tiles = (
         integral[max_y + 1, max_x + 1]
         - integral[min_y, max_x + 1]
