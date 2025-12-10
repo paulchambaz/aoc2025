@@ -30,6 +30,7 @@
             swig
             imagemagick
             odin
+            glpk
 
             cudaPackages.cudatoolkit
             cudaPackages.cudnn
