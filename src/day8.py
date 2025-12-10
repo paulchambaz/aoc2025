@@ -11,9 +11,10 @@ def part1(lines: list[str]) -> int:
     n = len(lines)
     points = np.array([[int(x) for x in line.split(",")] for line in lines])
 
+    k = 10 if len(lines) == 20 else 1000
     graph = kneighbors_graph(points, n_neighbors=10, mode="distance").tocoo()
     mask = graph.row < graph.col
-    edges = np.argpartition(graph.data[mask], 1000)[:1000]
+    edges = np.argpartition(graph.data[mask], k)[:k]
     rows, cols = graph.row[mask][edges], graph.col[mask][edges]
 
     circuits = coo_matrix((np.ones(len(rows)), (rows, cols)), (n, n))
