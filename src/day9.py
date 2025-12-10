@@ -92,4 +92,3 @@ def test_part2() -> None:
         "7,3",
     ]
     assert part2(lines) == 24
-    assert part2(lines) == 24
