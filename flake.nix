@@ -4,18 +4,21 @@
     flake-utils.url = "github:numtide/flake-utils";
   };
 
-  outputs = {
-    self,
-    nixpkgs,
-    flake-utils,
-  }:
+  outputs =
+    {
+      self,
+      nixpkgs,
+      flake-utils,
+    }:
     flake-utils.lib.eachDefaultSystem (
-      system: let
+      system:
+      let
         pkgs = import nixpkgs {
           inherit system;
           config.allowUnfree = true;
         };
-      in {
+      in
+      {
         devShells.default = pkgs.mkShell {
           packages = with pkgs; [
             just
@@ -31,6 +34,7 @@
             imagemagick
             odin
             glpk
+            gurobi
 
             cudaPackages.cudatoolkit
             cudaPackages.cudnn
@@ -77,6 +81,7 @@
             CUDA_HOME = "${cudaPackages.cudatoolkit}";
             CUDNN_PATH = "${cudaPackages.cudnn}";
             XLA_FLAGS = "--xla_gpu_cuda_data_dir=${cudaPackages.cudatoolkit}";
+            GRB_LICENSE_FILE = "./gurobi.lic";
           };
 
           shellHook = ''

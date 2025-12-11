@@ -144,3 +144,5 @@ outputs/
 targets/
 tmp/
 src/afu_rljax
+gurobi.lic
+gurobi.log

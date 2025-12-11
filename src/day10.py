@@ -51,21 +51,11 @@ def part2(lines: list[str]) -> int:
     ]
     joltages = [[int(x) for x in parts[-1][1:-1].split(",")] for parts in lines]
 
-    up_bound = [
-        [
-            max((targets[i] for i in buttons if i < len(targets)), default=0)
-            for buttons in button_wirings[k]
-        ]
-        for k, targets in enumerate(joltages)
-    ]
-
     prob = pulp.LpProblem("Part2", pulp.LpMinimize)
 
     x = [
         [
-            pulp.LpVariable(
-                f"x_{k}_{j}", lowBound=0, upBound=up_bound[k][j], cat="Integer"
-            )
+            pulp.LpVariable(f"x_{k}_{j}", lowBound=0, cat="Integer")
             for j in range(len(button_wirings[k]))
         ]
         for k in range(len(joltages))
@@ -79,13 +69,12 @@ def part2(lines: list[str]) -> int:
         for i, target in enumerate(targets):
             prob += (
                 pulp.lpSum(
-                    x[k][j]
-                    for j, buttons in enumerate(buttons_list)
-                    if i in buttons
+                    x[k][j] for j, btns in enumerate(buttons_list) if i in btns
                 )
                 == target
             )
 
+    # prob.solve(pulp.GUROBI_CMD(msg=0))
     prob.solve(pulp.GLPK_CMD(msg=0))
     return int(pulp.value(prob.objective))
 

@@ -41,5 +41,10 @@ Intel i5-8350U.
 | 3   | 13loc      | 1.660ms    | 13loc      | 3.027ms    |
 | 4   | 5loc       | 1.821ms    | 16loc      | 4.940ms    |
 | 5   | 24loc      | 0.610ms    | 20loc      | 0.191ms    |
+| 6   | 9loc       | 1.193ms    | 12loc      | 1.832ms    |
+| 7   | 12loc      | 0.923ms    | 10loc      | 1.028ms    |
+| 8   | 12loc      | 5.809ms    | 6loc       | 5.901ms    |
+| 9   | 8loc       | 3.527ms    | 38loc      | 18.010ms   |
+| 10  | 30loc      | 58.742ms   | 29loc      | 96.213ms   |
 
 The files containing the solutions are located in `src/dayN.py`.
