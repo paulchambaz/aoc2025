@@ -27,6 +27,9 @@ testo:
 _testo DAY:
   @odin test srco/day{{ DAY }}.odin -file
 
+run_all:
+  @python src/all.py
+
 fmt:
   @ruff format src
   @ruff check --fix src
