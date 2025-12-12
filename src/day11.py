@@ -2,100 +2,94 @@ import math
 from collections import defaultdict, deque
 from itertools import pairwise
 
-import numpy as np
-
 
 def part1(lines: list[str]) -> int:
     graph = defaultdict(list)
+    graph["out"] = []
     for line in lines:
         source, targets = line.split(":")
         targets = targets.split()
         graph[source].extend(targets)
-    nodes = set().union(graph.keys(), *graph.values())
-    node_id = {node: i for i, node in enumerate(nodes)}
-    n = len(nodes)
 
-    adj = [[] for _ in range(n)]
-    in_degree = np.zeros(n, dtype=np.int64)
-    for source, targets in graph.items():
-        sid = node_id[source]
+    nodes = set(graph.keys())
+    for targets in graph.values():
+        nodes.update(targets)
+
+    in_degree = defaultdict(int)
+    for _, targets in graph.items():
         for target in targets:
-            tid = node_id[target]
-            adj[sid].append(tid)
-            in_degree[tid] += 1
+            in_degree[target] += 1
 
     topological_order = []
-    queue = deque(np.where(in_degree == 0)[0])
+    queue = deque([node for node in nodes if in_degree[node] == 0])
     while queue:
         node = queue.popleft()
         topological_order.append(node)
-        for neighbor in adj[node]:
+        for neighbor in graph[node]:
             in_degree[neighbor] -= 1
             if in_degree[neighbor] == 0:
                 queue.append(neighbor)
 
     def count_paths(start: str, end: str) -> int:
-        dp = np.zeros(n, dtype=int)
-        dp[node_id[end]] = 1
+        dp = defaultdict(int)
+        dp[end] = 1
 
-        start_id = topological_order.index(node_id[start])
-        end_id = topological_order.index(node_id[end])
+        start_id = topological_order.index(start)
+        end_id = topological_order.index(end)
 
         for i in range(end_id - 1, start_id - 1, -1):
             node = topological_order[i]
-            if adj[node]:
-                dp[node] = np.sum(dp[adj[node]])
+            if graph[node]:
+                dp[node] = sum(dp[neighbor] for neighbor in graph[node])
 
-        return int(dp[node_id[start]])
+        return dp[start]
 
     return count_paths("you", "out")
 
 
 def part2(lines: list[str]) -> int:
     graph = defaultdict(list)
+    graph["out"] = []
     for line in lines:
         source, targets = line.split(":")
         targets = targets.split()
         graph[source].extend(targets)
-    nodes = set().union(graph.keys(), *graph.values())
-    node_id = {node: i for i, node in enumerate(nodes)}
-    n = len(nodes)
 
-    adj = [[] for _ in range(n)]
-    in_degree = np.zeros(n, dtype=int)
-    for source, targets in graph.items():
-        sid = node_id[source]
+    nodes = set(graph.keys())
+    for targets in graph.values():
+        nodes.update(targets)
+
+    in_degree = defaultdict(int)
+    for targets in graph.values():
         for target in targets:
-            tid = node_id[target]
-            adj[sid].append(tid)
-            in_degree[tid] += 1
+            in_degree[target] += 1
 
     topological_order = []
-    queue = deque(np.where(in_degree == 0)[0])
+    queue = deque([node for node in nodes if in_degree[node] == 0])
     while queue:
         node = queue.popleft()
         topological_order.append(node)
-        for neighbor in adj[node]:
+        for neighbor in graph[node]:
             in_degree[neighbor] -= 1
             if in_degree[neighbor] == 0:
                 queue.append(neighbor)
 
     def count_paths(start: str, end: str) -> int:
-        dp = np.zeros(n, dtype=int)
-        dp[node_id[end]] = 1
+        dp = defaultdict(int)
+        dp[end] = 1
 
-        start_id = topological_order.index(node_id[start])
-        end_id = topological_order.index(node_id[end])
+        start_id = topological_order.index(start)
+        end_id = topological_order.index(end)
 
         for i in range(end_id - 1, start_id - 1, -1):
             node = topological_order[i]
-            if adj[node]:
-                dp[node] = np.sum(dp[adj[node]])
+            if graph[node]:
+                dp[node] = sum(dp[neighbor] for neighbor in graph[node])
 
-        return int(dp[node_id[start]])
+        return dp[start]
 
     ordered_stops = sorted(
-        ["dac", "fft"], key=lambda node: topological_order.index(node_id[node])
+        ["dac", "fft"], key=lambda node: topological_order.index(node)
     )
 
     full_sequence = ["svr", *ordered_stops, "out"]
