@@ -47,7 +47,7 @@ def main() -> None:
                 m.part1(i) + m.part2(i)
                 for m, i in zip(modules, inputs, strict=True)
             ],
-            repeat=1500,
+            repeat=150,
             number=1,
         )
 

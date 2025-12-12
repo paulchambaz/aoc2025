@@ -10,9 +10,6 @@ test:
 _test DAY:
   @pytest src/day{{ DAY }}.py
 
-run-all:
-  @ls src/day*.py | grep -o '[0-9]\+' | sort -n | xargs -I {} just _run {}
-
 runo:
   @just _runo "$(ls src/day*.py | grep -o '[0-9]\+' | sort -n | tail -n 1)"
 
@@ -27,7 +24,7 @@ testo:
 _testo DAY:
   @odin test srco/day{{ DAY }}.odin -file
 
-run_all:
+run-all:
   @python src/all.py
 
 fmt:
