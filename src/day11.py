@@ -16,7 +16,7 @@ def part1(lines: list[str]) -> int:
         nodes.update(targets)
 
     in_degree = defaultdict(int)
-    for _, targets in graph.items():
+    for targets in graph.values():
         for target in targets:
             in_degree[target] += 1
 
