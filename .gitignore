@@ -146,3 +146,5 @@ tmp/
 src/afu_rljax
 gurobi.lic
 gurobi.log
+
+inputs
